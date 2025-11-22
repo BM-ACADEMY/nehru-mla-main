@@ -4,6 +4,7 @@ import axios from "axios";
 import HeroImage from "../../../assets/banner/BannerN2.png";
 import BlogBg from "../../../assets/banner/blog_bg_1.jpg";
 import { Play, ArrowRight } from "lucide-react";
+import { Handshake, Scale } from "lucide-react";
 
 const Home = () => {
   const [blogs, setBlogs] = useState([]);
@@ -11,6 +12,7 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
 
   const BLOG_API = `${import.meta.env.VITE_API_BASE_URL}/blog/posts/`;
+    const HeroImage = "https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=2070&auto=format&fit=crop";
 
 
   useEffect(() => {
@@ -251,64 +253,97 @@ const Home = () => {
     </section>
 
         {/* ⭐ MISSION & VISION */}
-        <section className="w-full mt-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 shadow-2xl rounded-2xl overflow-hidden">
-            {/* Left Content */}
-            <div className="bg-[#002855] text-white px-10 md:px-16 py-16 flex flex-col justify-center">
-              <p className="text-sm tracking-widest font-bold text-yellow-400 mb-4">
-                — MISSION & VISION
+     <section 
+      className="relative w-full py-24 bg-fixed bg-cover bg-center overflow-hidden"
+      style={{ backgroundImage: `url(${HeroImage})` }}
+    >
+      {/* Dark Blue Overlay (Opacity 90% to match the #002855 theme) */}
+      <div className="absolute inset-0 bg-[#002855]/90"></div>
+
+      {/* Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-center text-center text-white">
+        
+        {/* Header Section */}
+        <div className="mb-12 max-w-3xl">
+          <p className="text-sm tracking-[0.2em] font-bold text-yellow-400 mb-6 uppercase">
+            — Mission & Vision
+          </p>
+          <h2 className="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+            Our Mission Revolves Around <br className="hidden md:block" />
+            <span className="text-yellow-400">Well-being of Humanity</span>
+          </h2>
+          <div className="w-24 h-1.5 bg-yellow-400 mx-auto rounded-full"></div>
+        </div>
+
+        {/* Grid for the two main points */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 w-full max-w-5xl mt-8">
+          
+          {/* Card 1: Solidarity */}
+          <div className="group p-8 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 backdrop-blur-sm hover:-translate-y-2">
+            <div className="flex flex-col items-center">
+              <div className="w-16 h-16 bg-[#D62828] rounded-full flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <Handshake className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Fostering Solidarity</h3>
+              <p className="text-blue-100 leading-relaxed text-center">
+                Promoting social harmony, equal opportunity, and
+                brotherhood across the nation to build a unified future.
               </p>
-              <h2 className="text-3xl md:text-4xl font-extrabold leading-snug mb-6">
-                Our Mission Revolves Around <br />
-                <span className="text-yellow-400">Well-being of Humanity</span>
-              </h2>
-
-              <div className="space-y-8">
-                <div className="flex gap-5">
-                  <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0 text-2xl">
-                    🤝
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-2">
-                      Fostering Solidarity
-                    </h3>
-                    <p className="text-blue-200 text-sm leading-relaxed">
-                      Promoting social harmony, equal opportunity, and
-                      brotherhood across the nation.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-5">
-                  <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0 text-2xl">
-                    ⚖️
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-2">
-                      Power to the People
-                    </h3>
-                    <p className="text-blue-200 text-sm leading-relaxed">
-                      Ensuring transparency, accountability, and inclusive
-                      governance for everyone.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Image */}
-            <div className="bg-[#D62828] flex items-center justify-center p-10 relative">
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-              <div className="relative w-full max-w-md border-[8px] border-white shadow-2xl rounded-lg overflow-hidden rotate-2 hover:rotate-0 transition duration-500">
-                <img
-                  src={HeroImage}
-                  className="w-full h-full object-cover"
-                  alt="Mission"
-                />
-              </div>
             </div>
           </div>
-        </section>
+
+          {/* Card 2: Power to the People */}
+          <div className="group p-8 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 backdrop-blur-sm hover:-translate-y-2">
+            <div className="flex flex-col items-center">
+              <div className="w-16 h-16 bg-[#D62828] rounded-full flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <Scale className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Power to the People</h3>
+              <p className="text-blue-100 leading-relaxed text-center">
+                Ensuring transparency, accountability, and inclusive
+                governance for everyone, empowering every voice.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Decorative bottom element */}
+        <div className="mt-16">
+             
+             <button
+  className="
+    group relative inline-flex items-center gap-2 
+    px-8 py-4 rounded font-bold
+    bg-[#D62828] text-white border-2 border-[#D62828]
+    shadow-lg transition-all duration-300
+    overflow-hidden
+    hover:-translate-y-1 hover:shadow-red-600/30 hover:text-[#D62828]
+  "
+>
+  {/* White expanding background */}
+  <span
+    className="
+      absolute left-1/2 top-0 h-full w-0 -translate-x-1/2 
+      bg-white transition-all duration-300 ease-out 
+      group-hover:w-full
+    "
+  ></span>
+
+  {/* Text */}
+  <span className="relative z-10">Read Our Full Manifesto </span>
+
+  {/* Arrow Icon */}
+  <ArrowRight
+    className="
+      relative z-10 w-5 h-5 transition-transform duration-300
+      group-hover:translate-x-1
+    "
+  />
+</button>
+        </div>
+
+      </div>
+    </section>
       </div>
 
       {/* ------------------------------------------------ */}
