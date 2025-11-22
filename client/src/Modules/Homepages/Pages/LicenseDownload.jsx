@@ -5,6 +5,8 @@ import { FaDownload } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 import logo from "../../../assets/banner/nehru_logo.png";
+import BlogBg from "../../../assets/banner/blog_bg_1.jpg";
+
 
 export default function MembershipDownload() {
   const [phone, setPhone] = useState("");
@@ -31,7 +33,7 @@ export default function MembershipDownload() {
 
     if (cleanPhone.length !== 10) {
       setErrorMsg("Please enter a valid 10-digit phone number.");
-      toast.error("❌ Invalid phone number.");
+      toast.error("Invalid phone number.");
       return;
     }
 
@@ -53,7 +55,7 @@ export default function MembershipDownload() {
 
       if (res.status === 404 || res.status === 400) {
         setErrorMsg("Membership not found or not approved.");
-        toast.error("❌ Membership not found.");
+        toast.error("Membership not found.");
       } else if (res.status === 200) {
         const url = window.URL.createObjectURL(new Blob([res.data]));
         const link = document.createElement("a");
@@ -63,17 +65,17 @@ export default function MembershipDownload() {
         link.click();
         document.body.removeChild(link);
 
-        toast.success("🎉 Download successful!");
-        setSuccessMsg("✅ Download completed!");
+        toast.success("Download successful!");
+        setSuccessMsg("Download completed!");
       } else {
         setErrorMsg("Membership not approved.");
-        toast.error("❌ Not approved yet.");
+        toast.error("Not approved yet.");
       }
     } catch (error) {
       clearInterval(interval);
       console.error(error);
       setErrorMsg("Something went wrong. Try again later.");
-      toast.error("❌ Server error.");
+      toast.error("Server error.");
     } finally {
       setTimeout(() => {
         setLoading(false);
@@ -83,15 +85,15 @@ export default function MembershipDownload() {
   };
 
   return (
-    <section className="min-h-[90vh] flex items-center justify-center bg-[#FFF200]/20">
+    <section className="min-h-[90vh] flex items-center justify-center bg-[#FFF200]/20" style={{ backgroundImage: `url(${BlogBg})` }}>
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="max-w-md w-full bg-white shadow-2xl rounded-2xl p-8 text-center border-t-8 border-[#FF0000]"
+        className="max-w-md w-full bg-white shadow-2xl rounded-2xl p-8 text-center border-t-5 border-[#FF0000]"
       >
-        <div className="flex justify-center mb-5">
-          <img src={logo} alt="Party Logo" className="w-24 h-24 drop-shadow-lg" />
+        <div className="flex justify-center">
+          <img src={logo} alt="Party Logo" className="w-34 h-34 drop-shadow-lg" />
         </div>
 
         <h1 className="text-3xl font-extrabold text-[#0033A0] mb-3">
@@ -132,7 +134,7 @@ export default function MembershipDownload() {
               className="h-3 rounded-full bg-gradient-to-r from-[#0033A0] via-[#FF0000] to-[#000000]"
               style={{ width: `${progress}%` }}
             ></div>
-            <span className="absolute top-0 left-1/2 -translate-x-1/2 text-xs font-bold text-black">
+            <span className="absolute top-0 left-1/2 -translate-x-1/2 text-xs font-bold text-white mb-2">
               {progress}%
             </span>
           </div>

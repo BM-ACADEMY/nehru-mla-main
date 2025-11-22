@@ -4,7 +4,7 @@ import HeroImage from "../../../assets/banner/BannerN2.png";
 
 const Hero = () => {
   return (
-    <section className="relative w-full bg-white py-16 md:py-24 overflow-hidden">
+    <section className="relative w-full bg-white py-16 md:py-24 overflow-hidden" id="about">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-16">
         
         {/* LEFT — IMAGE BLOCK */}

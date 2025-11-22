@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import HeroImage from "../../../assets/banner/BannerN2.png";
 import BlogBg from "../../../assets/banner/blog_bg_1.jpg";
-import { Play, ArrowRight } from "lucide-react";
+import { Play, ArrowRight,MessageSquareWarning } from "lucide-react";
 import { Handshake, Scale } from "lucide-react";
 
 const Home = () => {
@@ -12,7 +12,7 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
 
   const BLOG_API = `${import.meta.env.VITE_API_BASE_URL}/blog/posts/`;
-    const HeroImage = "https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=2070&auto=format&fit=crop";
+    const Banneriamge = "https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=2070&auto=format&fit=crop";
 
 
   useEffect(() => {
@@ -255,7 +255,7 @@ const Home = () => {
         {/* ⭐ MISSION & VISION */}
      <section 
       className="relative w-full py-24 bg-fixed bg-cover bg-center overflow-hidden"
-      style={{ backgroundImage: `url(${HeroImage})` }}
+      style={{ backgroundImage: `url(${Banneriamge})` }}
     >
       {/* Dark Blue Overlay (Opacity 90% to match the #002855 theme) */}
       <div className="absolute inset-0 bg-[#002855]/90"></div>
@@ -310,35 +310,7 @@ const Home = () => {
         {/* Decorative bottom element */}
         <div className="mt-16">
              
-             <button
-  className="
-    group relative inline-flex items-center gap-2 
-    px-8 py-4 rounded font-bold
-    bg-[#D62828] text-white border-2 border-[#D62828]
-    shadow-lg transition-all duration-300
-    overflow-hidden    hover:-translate-y-1 hover:shadow-red-600/30 hover:text-[#D62828]
-  "
->
-  {/* White expanding background */}
-  <span
-    className="
-      absolute left-1/2 top-0 h-full w-0 -translate-x-1/2 
-      bg-white transition-all duration-300 ease-out 
-      group-hover:w-full
-    "
-  ></span>
-
-  {/* Text */}
-  <span className="relative z-10">Read Our Full Manifesto </span>
-
-  {/* Arrow Icon */}
-  <ArrowRight
-    className="
-      relative z-10 w-5 h-5 transition-transform duration-300
-      group-hover:translate-x-1
-    "
-  />
-</button>
+             
         </div>
 
       </div>
@@ -347,13 +319,18 @@ const Home = () => {
 
       {/* ------------------------------------------------ */}
       {/* ⭐ STICKY COMPLAINT BOX */}
-      {/* ------------------------------------------------ */}
-      <Link
-        to="/complaint"
-        className="fixed bottom-8 right-8 z-50 bg-[#FDE047] text-[#002855] px-6 py-3 rounded-full shadow-2xl hover:scale-105 transition flex items-center gap-3 font-bold border-2 border-[#002855]"
-      >
-        <span className="text-xl">🗳️</span> Complaint Box
-      </Link>
+    <Link
+  to="/complaint"
+  className="fixed bottom-8 right-8 z-50 flex items-center gap-2 
+             bg-gradient-to-r from-blue-600 to-cyan-500 
+             text-white px-5 py-3 rounded-full 
+             shadow-lg shadow-blue-500/30 
+             hover:shadow-blue-500/50 hover:scale-105 
+             transition-all duration-300"
+>
+  <MessageSquareWarning className="w-5 h-5" />
+  <span className="font-medium text-sm">Feedback & Complaints</span>
+</Link>
     </main>
   );
 };
