@@ -316,8 +316,7 @@ const Home = () => {
     px-8 py-4 rounded font-bold
     bg-[#D62828] text-white border-2 border-[#D62828]
     shadow-lg transition-all duration-300
-    overflow-hidden
-    hover:-translate-y-1 hover:shadow-red-600/30 hover:text-[#D62828]
+    overflow-hidden    hover:-translate-y-1 hover:shadow-red-600/30 hover:text-[#D62828]
   "
 >
   {/* White expanding background */}
