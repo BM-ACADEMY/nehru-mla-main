@@ -129,16 +129,31 @@ export default function MembershipDownload() {
         {errorMsg && <p className="text-[#FF0000] text-sm mb-3">{errorMsg}</p>}
 
         {loading && (
-          <div className="w-full bg-gray-200 rounded-full h-3 mb-5 relative overflow-hidden">
-            <div
-              className="h-3 rounded-full bg-gradient-to-r from-[#0033A0] via-[#FF0000] to-[#000000]"
-              style={{ width: `${progress}%` }}
-            ></div>
-            <span className="absolute top-0 left-1/2 -translate-x-1/2 text-xs font-bold text-white mb-2">
-              {progress}%
-            </span>
-          </div>
-        )}
+  <div className="w-full h-4 mb-6 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full overflow-hidden shadow-inner relative">
+    
+    {/* Animated Gradient Bar */}
+    <div
+      className="h-full rounded-full bg-gradient-to-r from-[#0f9b0f] via-[#0f9b0f] to-[#0f9b0f] shadow-lg transition-all duration-300 ease-out"
+
+      style={{ width: `${progress}%` }}
+    />
+
+    {/* Glow effect */}
+    <div
+      className="absolute inset-0 rounded-full mix-blend-overlay animate-pulse"
+      style={{
+        background:
+          "linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0))",
+      }}
+    ></div>
+
+    {/* Percentage Text */}
+    <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white drop-shadow-lg">
+      {progress}%
+    </span>
+  </div>
+)}
+
 
         <button
           onClick={handleDownload}

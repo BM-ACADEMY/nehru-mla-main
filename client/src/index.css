@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+html {
+  scroll-padding-top: 90px; /* Must be larger than your header height */
+  scroll-behavior: smooth;
+}

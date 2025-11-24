@@ -20,11 +20,7 @@ const Footer = () => {
       </div>
       
       {/* Additional Abstract Geometric Vector */}
-      <div className="absolute top-0 right-0 z-0 opacity-5 pointer-events-none transform translate-x-1/3 -translate-y-1/4">
-         <svg width="400" height="400" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#FCD200" d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,95.8,-5.3C93.5,8.6,82.2,21.5,71.2,32.6C60.2,43.7,49.5,53,37.6,60.8C25.7,68.6,12.6,74.9,-1.2,76.9C-15,79,-30.1,76.8,-43.3,69.5C-56.5,62.2,-67.9,49.8,-75.7,35.6C-83.5,21.4,-87.7,5.4,-84.8,-9.4C-81.9,-24.2,-71.9,-37.8,-59.6,-47.5C-47.3,-57.2,-32.7,-63,-18.2,-64.5C-3.7,-66,10.8,-63.2,25.3,-60.4L30.5,-59.8Z" transform="translate(100 100)" />
-         </svg>
-      </div>
+      
 
       <div className="max-w-7xl mx-auto px-6 md:px-16 py-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
@@ -52,13 +48,38 @@ const Footer = () => {
             </p>
             
             {/* Social Icons */}
-            <div className="flex gap-3 mt-2">
-              {[Facebook, Twitter, Instagram, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D40000] hover:scale-110 transition-all duration-300 backdrop-blur-sm border border-white/10">
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
+           <div className="flex gap-3 mt-2">
+  {/* Facebook */}
+  <a 
+    href="https://www.facebook.com/profile.php?id=61583027127456" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D40000] hover:scale-110 transition-all duration-300 backdrop-blur-sm border border-white/10"
+  >
+    <Facebook size={16} />
+  </a>
+
+  {/* Instagram */}
+  <a 
+    href="https://www.instagram.com/namadhu_makkal_kazhagam/" 
+    target="_blank"
+    rel="noopener noreferrer"
+    className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D40000] hover:scale-110 transition-all duration-300 backdrop-blur-sm border border-white/10"
+  >
+    <Instagram size={16} />
+  </a>
+
+  {/* YouTube */}
+  <a 
+    href="https://www.youtube.com/@Neyam64"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D40000] hover:scale-110 transition-all duration-300 backdrop-blur-sm border border-white/10"
+  >
+    <Youtube size={16} />
+  </a>
+</div>
+
           </div>
 
           {/* 🔴 Column 2: Quick Links */}
